@@ -4,7 +4,7 @@
 
   var header = document.querySelector('.site-header');
   var spCta = document.querySelector('.sp-fixed-cta');
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero, .page-hero');
 
   /* 1. スクロールでヘッダーを白背景に／スマホ固定ボタンを表示 */
   function onScroll() {
@@ -43,10 +43,10 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* 4. 施工実績のジャンル絞り込み */
+  /* 4. 施工実績のジャンル絞り込み（第2版のトップでは未使用。一覧はジャンル別URLで切り替える） */
   var grid = document.querySelector('.works-grid');
-  var cards = grid.querySelectorAll('.work-card');
-  document.querySelectorAll('.works-filter button').forEach(function (btn) {
+  var cards = grid ? grid.querySelectorAll('.work-card') : [];
+  if (grid) document.querySelectorAll('.works-filter button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.dataset.filter;
       document.querySelectorAll('.works-filter button').forEach(function (b) {

@@ -1,0 +1,191 @@
+/* =========================================================
+   第2版で追加：段階的な導線のための部品
+   （トップ：ピックアップ実績／事業の入口、下層：事業・一覧・詳細ページ）
+   style.css の後に読み込む
+   ========================================================= */
+
+/* ---------- トップ：メインビジュアル上の「ピックアップ」リンク ---------- */
+.hero-pickup {
+  position: absolute; right: var(--gutter); bottom: 40px; z-index: 3;
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center;
+  padding: 14px 20px; max-width: 360px;
+  background: rgba(20, 24, 26, .55); backdrop-filter: blur(4px);
+  border-left: 2px solid #d8c3a2; color: var(--c-white); font-size: 13px;
+  transition: background .3s;
+}
+.hero-pickup:hover { background: rgba(20, 24, 26, .8); }
+.hero-pickup-label { grid-row: span 2; font-family: var(--f-serif); font-size: 11px; letter-spacing: .2em; color: #d8c3a2; }
+.hero-pickup-title { font-weight: 500; }
+.hero-pickup-more { font-size: 11px; opacity: .75; }
+.hero-pickup-more::after { content: " →"; }
+
+/* ---------- トップ：お知らせ見出し横の Instagram リンク ---------- */
+.link-sns { display: block; margin-top: 14px; font-size: 12px; color: var(--c-ink-soft); }
+.link-sns::before { content: "◎ "; color: var(--c-accent); }
+.link-sns:hover { color: var(--c-ink); }
+
+/* ---------- ピックアップ実績（大きな写真＋物語の一文） ---------- */
+.pickup-list { display: grid; gap: clamp(48px, 7vw, 96px); margin-bottom: 72px; }
+.pickup { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.pickup.is-reverse { grid-template-columns: 5fr 7fr; }
+.pickup.is-reverse .ph { order: 2; }
+.pickup .ph { aspect-ratio: 3 / 2; border-radius: var(--radius); transition: transform 1s var(--ease); }
+.pickup:hover .ph { transform: scale(1.02); }
+.pickup-cat { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .15em; color: var(--c-accent); margin-bottom: 8px; }
+.pickup-cat span { font-family: var(--f-serif); font-size: 12px; padding-right: 12px; border-right: 1px solid var(--c-line); }
+.pickup h3 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: .1em; margin-bottom: 18px; }
+.pickup-story { color: var(--c-ink-soft); }
+.pickup-meta { font-size: 12px; color: var(--c-ink-soft); border-top: 1px solid var(--c-line); padding-top: 12px; margin-bottom: 20px; }
+
+/* ---------- 事業の入口：2方向のリンク ---------- */
+.service-links { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 18px; }
+.link-works { font-size: 13px; color: var(--c-ink-soft); }
+.link-works::before { content: "▸ "; color: var(--c-accent); }
+.link-works:hover { color: var(--c-ink); }
+
+/* =========================================================
+   下層ページ共通
+   ========================================================= */
+.page-hero {
+  position: relative; display: flex; align-items: flex-end;
+  min-height: clamp(300px, 42vw, 460px); padding: 120px 0 56px;
+  color: var(--c-white); overflow: hidden;
+}
+.page-hero .ph { position: absolute; inset: 0; border-radius: 0; }
+.page-hero .ph-label { top: 90px; bottom: auto; }
+.page-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55)); }
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero .en { font-family: var(--f-serif); font-size: 12px; letter-spacing: .3em; color: #d8c3a2; margin-bottom: 8px; }
+.page-hero h1 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 42px); letter-spacing: .14em; }
+.page-hero .page-hero-lead { margin: 12px 0 0; opacity: .9; }
+
+/* パンくず（現在地を常に示す） */
+.breadcrumb { font-size: 12px; color: var(--c-ink-soft); padding: 16px 0; border-bottom: 1px solid var(--c-line); }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 0; padding: 0; }
+.breadcrumb li + li::before { content: "›"; margin-right: 10px; opacity: .6; }
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 次の一歩（ページ末尾：行き止まりを作らない） */
+.next-step { background: var(--c-bg-alt); padding: clamp(56px, 8vw, 96px) 0; }
+.next-step h2 { font-size: clamp(20px, 2.4vw, 26px); text-align: center; margin-bottom: 36px; }
+.next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.next-card {
+  display: block; padding: 28px 24px; background: var(--c-white); border: 1px solid var(--c-line);
+  border-radius: var(--radius); transition: border-color .3s, transform .3s var(--ease);
+}
+.next-card:hover { border-color: var(--c-deep); transform: translateY(-3px); }
+.next-card small { display: block; font-size: 11px; letter-spacing: .15em; color: var(--c-accent); margin-bottom: 6px; }
+.next-card strong { font-weight: 500; }
+.next-card strong::after { content: " →"; color: var(--c-accent); }
+.next-card.is-primary { background: var(--c-deep); border-color: var(--c-deep); color: var(--c-white); }
+.next-card.is-primary small { color: #d8c3a2; }
+.next-card.is-primary strong::after { color: #d8c3a2; }
+
+/* =========================================================
+   階層2：事業ページ
+   ========================================================= */
+.intro { text-align: center; max-width: 760px; margin: 0 auto; }
+.intro h2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(22px, 3vw, 34px); line-height: 1.8; letter-spacing: .1em; margin-bottom: 28px; }
+.intro p { color: var(--c-ink-soft); }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: feat; }
+.feature { border-top: 2px solid var(--c-ink); padding-top: 24px; }
+.feature::before { counter-increment: feat; content: "0" counter(feat); font-family: var(--f-serif); color: var(--c-accent); font-size: 13px; letter-spacing: .2em; }
+.feature h3 { font-size: 18px; margin: 8px 0 12px; }
+.feature p { font-size: 14px; color: var(--c-ink-soft); }
+
+.pickup-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-bottom: 56px; }
+.pickup-card { display: block; background: var(--c-white); border-radius: var(--radius); overflow: hidden; }
+.pickup-card .ph { aspect-ratio: 3 / 2; }
+.pickup-card-body { padding: 24px 26px 28px; }
+.pickup-card-body h3 { font-family: var(--f-serif); font-weight: 400; font-size: 21px; margin: 4px 0 10px; }
+.pickup-card-body p { font-size: 14px; color: var(--c-ink-soft); margin-bottom: 12px; }
+.badge-pickup { display: inline-block; font-size: 10px; letter-spacing: .2em; padding: 2px 10px; background: var(--c-accent); color: var(--c-white); border-radius: 2px; }
+
+.use-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 40px; }
+.use-links a { padding: 10px 22px; border: 1px solid var(--c-line); border-radius: 999px; font-size: 14px; background: var(--c-white); transition: border-color .3s; }
+.use-links a:hover { border-color: var(--c-ink); }
+.use-links span { font-size: 11px; color: var(--c-ink-soft); margin-left: 6px; }
+
+.flow-mini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; text-align: center; margin-bottom: 40px; }
+.flow-mini li { position: relative; padding: 20px 8px; background: var(--c-white); border: 1px solid var(--c-line); margin-left: -1px; font-size: 14px; }
+.flow-mini li b { display: block; font-family: var(--f-serif); font-weight: 400; color: var(--c-accent); font-size: 12px; letter-spacing: .15em; }
+
+/* =========================================================
+   階層3：施工実績一覧（ジャンルタブ＝別URL）
+   ========================================================= */
+.cat-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+.cat-tabs a, .cat-tabs span {
+  padding: 10px 22px; border: 1px solid var(--c-line); border-radius: 999px; font-size: 14px; background: var(--c-white);
+}
+.cat-tabs a:hover { border-color: var(--c-ink); }
+.cat-tabs [aria-current="page"] { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-white); }
+.cat-tabs small { font-size: 11px; opacity: .7; margin-left: 4px; }
+.cat-desc { text-align: center; font-size: 14px; color: var(--c-ink-soft); margin-bottom: 48px; }
+
+.list-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+.list-card { display: block; }
+.list-card .ph { aspect-ratio: 4 / 3; border-radius: var(--radius); margin-bottom: 14px; transition: opacity .3s; }
+.list-card:hover .ph { opacity: .85; }
+.list-card .ph .badge-pickup { position: absolute; top: 10px; left: 10px; z-index: 2; }
+.list-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.list-card p { font-size: 12px; color: var(--c-ink-soft); margin: 0; }
+.list-card .list-cat { color: var(--c-accent); margin-right: 8px; }
+
+.pager { display: flex; justify-content: center; gap: 8px; margin-top: 56px; }
+.pager a, .pager span { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid var(--c-line); font-size: 14px; }
+.pager span { background: var(--c-ink); color: var(--c-white); border-color: var(--c-ink); }
+
+/* =========================================================
+   階層4：施工実績詳細（ピックアップ）
+   ========================================================= */
+.detail-head { padding: 56px 0 32px; }
+.detail-head .badge-pickup { margin-bottom: 12px; }
+.detail-head .list-cat { font-size: 13px; color: var(--c-accent); letter-spacing: .15em; display: block; margin-bottom: 6px; }
+.detail-head h1 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: .1em; }
+.detail-head .detail-catch { font-family: var(--f-serif); color: var(--c-ink-soft); margin-top: 10px; }
+.detail-main { aspect-ratio: 16 / 9; border-radius: var(--radius); margin-bottom: 72px; }
+
+.story { display: grid; gap: 72px; margin-bottom: 80px; }
+.story-block { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.story-block.is-reverse .ph { order: 2; }
+.story-block .ph { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+.story-block .step { font-family: var(--f-serif); font-size: 12px; letter-spacing: .25em; color: var(--c-accent); }
+.story-block h2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(20px, 2.4vw, 26px); margin: 6px 0 18px; letter-spacing: .08em; }
+.story-block p { color: var(--c-ink-soft); font-size: 15px; }
+
+.spec { width: 100%; border-collapse: collapse; margin-bottom: 64px; font-size: 14px; background: var(--c-white); }
+.spec th, .spec td { border: 1px solid var(--c-line); padding: 14px 18px; text-align: left; vertical-align: top; }
+.spec th { width: 28%; background: var(--c-bg-alt); font-weight: 500; }
+
+.voice { display: grid; grid-template-columns: 160px 1fr; gap: 32px; align-items: center; padding: 36px; background: var(--c-white); border-left: 3px solid var(--c-accent); margin-bottom: 80px; }
+.voice .ph { aspect-ratio: 1; border-radius: 50%; }
+.voice blockquote { margin: 0; font-family: var(--f-serif); line-height: 2; }
+.voice cite { display: block; margin-top: 10px; font-size: 12px; font-style: normal; color: var(--c-ink-soft); }
+
+.related h2 { font-size: 20px; margin-bottom: 28px; }
+.related .list-grid { margin-bottom: 40px; }
+
+/* =========================================================
+   レスポンシブ
+   ========================================================= */
+@media (max-width: 1024px) {
+  .list-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .hero-pickup { left: var(--gutter); right: var(--gutter); bottom: 88px; max-width: none; }
+  .pickup, .pickup.is-reverse { grid-template-columns: 1fr; gap: 20px; }
+  .pickup.is-reverse .ph { order: 0; }
+  .features, .pickup-pair, .next-grid { grid-template-columns: 1fr; gap: 20px; }
+  .flow-mini { grid-template-columns: 1fr; }
+  .flow-mini li { margin: -1px 0 0; }
+  .cat-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 calc(var(--gutter) * -1) 16px; padding: 0 var(--gutter) 4px; scrollbar-width: none; }
+  .cat-tabs a, .cat-tabs span { flex: none; padding: 8px 16px; }
+  .list-grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .list-card h3 { font-size: 14px; }
+  .story-block, .story-block.is-reverse { grid-template-columns: 1fr; gap: 20px; }
+  .story-block.is-reverse .ph { order: 0; }
+  .spec th { width: 36%; }
+  .voice { grid-template-columns: 1fr; padding: 24px; text-align: center; }
+  .voice .ph { width: 120px; margin: 0 auto; }
+}
