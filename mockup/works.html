@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>施工実績｜森下工務店 デザイン案（第2版）</title>
+  <meta name="description" content="森下工務店 新トップページのデザインモックアップ（画像・文章はすべて仮）">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ヘッダー（スクロールすると白背景に切り替わる）
+     ============================================================ -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">森下工務店<small>MORISHITA CONSTRUCTION</small></span>
+    </a>
+    <nav class="global-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="works.html">施工実績</a></li>
+        <li><a href="index.html#about">私たちについて</a></li>
+        <li><a href="index.html#service">事業案内</a></li>
+        <li><a href="flow.html">ご相談から完成まで</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+        <li><a href="index.html#recruit">採用情報</a></li>
+      </ul>
+      <a href="index.html#contact" class="btn btn-primary btn-sm">お問い合わせ</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- 階層3：施工実績一覧
+     ジャンルのタブは「ページ内の切替」ではなく、ジャンルごとに別URL（/category/works/house/ など）。
+     共有・ブックマーク・検索から直接届く。現在のジャンルは aria-current で表示。
+     SWELL：カテゴリーページ＋ブログパーツ「実績ジャンルタブ」を記事一覧の上に表示 -->
+<section class="page-hero">
+  <div class="ph ph-b"><span class="ph-label">実績写真のコラージュ</span></div>
+  <div class="container">
+    <p class="en">WORKS</p>
+    <h1>施工実績</h1>
+    <p class="page-hero-lead">住宅から工場・公共施設まで、これまでの仕事をご紹介します。</p>
+  </div>
+</section>
+<nav class="breadcrumb" aria-label="現在地"><div class="container"><ol><li><a href="index.html">ホーム</a></li><li aria-current="page">施工実績</li></ol></div></nav>
+
+<section class="section">
+  <div class="container">
+    <nav class="cat-tabs reveal" aria-label="ジャンル">
+      <span aria-current="page">すべて<small>〇</small></span>
+      <a href="#">オフィス・企業施設<small>〇</small></a>
+      <a href="#">公共施設<small>〇</small></a>
+      <a href="#">工場・倉庫<small>〇</small></a>
+      <a href="#">住宅<small>〇</small></a>
+      <a href="#">店舗<small>〇</small></a>
+    </nav>
+    <p class="cat-desc reveal">PICK UP の印は、設計・施工の工夫を詳しく紹介している実績です。「改修」の印は改修工事の実績です。</p>
+    <div class="list-grid">
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-b"><span class="badge-pickup">PICK UP</span></div>
+        <h3>おやさい富士宮工場新築工事</h3>
+        <p><span class="list-cat">工場・倉庫</span>富士宮市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-c"><span class="badge-pickup">PICK UP</span><span class="badge-reno">改修</span></div>
+        <h3>藤枝市民大洲温水プール外部防水改修工事</h3>
+        <p><span class="list-cat">公共施設</span>藤枝市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-e"></div>
+        <h3>〇〇株式会社 本社事務所</h3>
+        <p><span class="list-cat">オフィス・企業施設</span>〇〇市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-d"></div>
+        <h3>〇〇様邸</h3>
+        <p><span class="list-cat">住宅</span>〇〇市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-a"></div>
+        <h3>〇〇店</h3>
+        <p><span class="list-cat">店舗</span>〇〇市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-f"></div>
+        <h3>〇〇物流 倉庫</h3>
+        <p><span class="list-cat">工場・倉庫</span>〇〇市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-b"><span class="badge-reno">改修</span></div>
+        <h3>〇〇小学校 体育館改修</h3>
+        <p><span class="list-cat">公共施設</span>〇〇市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-c"></div>
+        <h3>〇〇工業 事務所棟</h3>
+        <p><span class="list-cat">オフィス・企業施設</span>〇〇市／竣工年</p>
+      </a>
+      <a href="works-detail.html" class="list-card reveal">
+        <div class="ph ph-d"><span class="badge-reno">改修</span></div>
+        <h3>〇〇様邸 改修</h3>
+        <p><span class="list-cat">住宅</span>〇〇市／竣工年</p>
+      </a>
+    </div>
+    <nav class="pager" aria-label="ページ送り"><span>1</span><a href="#">2</a><a href="#">3</a></nav>
+  </div>
+</section>
+
+<section class="next-step">
+  <div class="container">
+    <h2>次に読む</h2>
+    <div class="next-grid">
+      <a href="index.html#service" class="next-card"><small>SERVICE</small><strong>事業案内を見る</strong></a>
+      <a href="index.html#about" class="next-card"><small>ABOUT</small><strong>森下工務店について</strong></a>
+      <a href="index.html#contact" class="next-card is-primary"><small>CONTACT</small><strong>実績について相談する</strong></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     フッター（関係者向けページへの入口もここに置く）
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="logo-text">森下工務店<small>MORISHITA CONSTRUCTION</small></p>
+      <p>〒000-0000 〇〇県〇〇市〇〇町0-0-0<br>TEL 000-000-0000 ／ FAX 000-000-0000</p>
+      <p class="license">建設業許可 〇〇県知事許可（般-00）第00000号<br>一級建築士事務所 〇〇県知事登録 第00000号</p>
+      <a href="#" class="footer-sns">Instagram で現場の「いま」を見る</a>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <ul>
+        <li><a href="works.html">施工実績</a></li>
+        <li><a href="index.html#about">私たちについて</a></li>
+        <li><a href="index.html#service">事業案内</a></li>
+        <li><a href="flow.html">ご相談から完成まで</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+        <li><a href="index.html#recruit">採用情報</a></li>
+        <li><a href="index.html#contact">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </nav>
+    <div class="footer-portal">
+      <p class="portal-title">関係者の方へ（ログインが必要です）</p>
+      <a href="#" class="portal-link">施主さま専用ページ</a>
+      <a href="#" class="portal-link">協力業者さま専用ページ</a>
+      <a href="#" class="portal-link">社員ポータル・技術資料</a>
+    </div>
+  </div>
+  <p class="copyright">© Morishita Construction</p>
+</footer>
+
+<!-- スマホ用：画面下に固定する問い合わせボタン -->
+<a href="index.html#contact" class="sp-fixed-cta">お問い合わせ・ご相談</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
