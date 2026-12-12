@@ -170,6 +170,7 @@
    レスポンシブ
    ========================================================= */
 @media (max-width: 1024px) {
+  .flow-types { grid-template-columns: 1fr; }
   .list-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
@@ -193,10 +194,10 @@
 /* =========================================================
    ご依頼の流れ（入口ページ：工事の種類を選ぶ）2026-12-12 追加
    ========================================================= */
-.flow-types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-.flow-type { display: grid; grid-template-columns: 200px 1fr; background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; transition: border-color .3s, transform .3s var(--ease); }
+.flow-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.flow-type { display: grid; grid-template-columns: 1fr; align-content: start; background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; transition: border-color .3s, transform .3s var(--ease); }
 .flow-type:hover { border-color: var(--c-deep); transform: translateY(-3px); }
-.flow-type .ph { height: 100%; min-height: 200px; border-radius: 0; }
+.flow-type .ph { aspect-ratio: 16 / 9; border-radius: 0; }
 .flow-type-body { padding: 26px 28px; }
 .flow-type-body small { font-size: 11px; letter-spacing: .15em; color: var(--c-accent); }
 .flow-type-body h3 { font-size: 19px; margin: 4px 0 10px; }
@@ -205,6 +206,12 @@
 .flow-common { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 @media (max-width: 768px) {
   .flow-types, .flow-common { grid-template-columns: 1fr; }
-  .flow-type { grid-template-columns: 1fr; }
-  .flow-type .ph { min-height: 0; aspect-ratio: 16 / 9; }
+}
+
+/* メニュー6項目が1行に収まるよう、PC幅の狭い側で詰める（SWELLはPC表示＝960px以上） */
+.global-nav ul a { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 769px) {
+  .global-nav { gap: 20px; }
+  .global-nav ul { gap: 14px; font-size: 13px; letter-spacing: 0; }
+  .logo-text small { display: none; }
 }
