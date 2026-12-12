@@ -24,6 +24,7 @@
 | 2 | `service-house.html` | 事業案内（住宅）：価値を伝え、住宅のピックアップ2件・用途別の入口へ | [PC](screenshots/service-house-pc.png) |
 | 3 | `works.html` | 施工実績一覧：ジャンルのタブ（ジャンルごとに別URL）で幅広さを見せる | [PC](screenshots/works-pc.png) |
 | 4 | `works-detail.html` | 実績詳細（ピックアップ）：背景→設計→施工→概要表→施主の声→同ジャンルの実績 | [PC](screenshots/works-detail-pc.png) |
+| — | `flow.html` | ご依頼の流れ（入口）：工事の種類（住宅新築／改修／工場・倉庫・店舗／公共）を選び、それぞれの流れへ（2026-12-12 追加） | [PC](screenshots/flow-pc.png) |
 
 全ページの末尾に「次に読む」（3つの行き先、うち1つは相談）を置き、行き止まりを作りません。
 
