@@ -195,12 +195,26 @@
 2. 旧サイト（/wp/）の主なページから、新しいサイトの対応するページへ **301リダイレクト** を設定（対応表は切り替え前に作成します）［G1］
 3. 名刺・Googleビジネスプロフィール・Instagramのプロフィール等のリンクを新しいURLに変更
 
-### 8-B　独自ドメインを取る場合（例：morishita-k.co.jp）
+### 8-B　独自ドメインを取る場合（2026-12-14 決定）
+
+**ドメインの取得（今週中に申し込み）**
+
+| 種類 | 例 | 注意 | 出典 |
+|---|---|---|---|
+| .co.jp | morishita-k.co.jp | 国内で登記している会社のみ。**1組織1ドメイン**（既に .co.jp を持っていれば追加不可）。**審査に申請から最大10営業日**。書類は原則不要だが、求められたら履歴事項全部証明書 | ［D1・D2］ |
+| .jp／.com など | morishita-k.jp | 登記の審査がない種類（提案者の判断：取得までの日数は申し込み画面で確認） | — |
+
+> ⚠ 12/14（月）に .co.jp を申請した場合、最大10営業日では12/25に間に合わない可能性があります［D1］。確定するまで名刺・チラシへの印刷はしないよう、さくら公式も案内しています［D1］。
+
+**取得後の設定（12/24 までに）**
 
 さくら公式「WordPressの公開URLを変更したい」の手順です［S6］。
 
-1. 独自ドメインを取得し、さくらのレンタルサーバに追加（マルチドメイン）。**Web公開フォルダを `site` に合わせる**［S6］
-2. 独自ドメインのSSL（https）を設定
+1. さくらのレンタルサーバに独自ドメインを追加：［ドメイン/SSL］→［ドメイン新規追加］→ ［設定］→［基本設定］で「マルチドメインとして利用する」にチェックし、Web公開フォルダに **`/site`** を入力（先頭の「/」と大文字小文字の一致が必要）［D3・S6］
+2. 無料SSL：［ドメイン/SSL］→［設定］→［SSL設定］→［登録設定を始める］→ Let's Encrypt「利用する」→ 発行まで **数十分〜数時間**［D4］
+
+**公開当日（12/25）**
+
 3. 新しいWordPressの［設定］→［一般］で「WordPressアドレス（URL）」「サイトアドレス（URL）」を **https://独自ドメイン** に変更して保存［S6・W1］
 4. ［Webサイト/データ］→［WordPress］→ 対象サイトの［設定］→「サイト情報を更新」［S6］
 5. 本文中の画像・リンクに残っている作業用URL（morishita-k.sakura.ne.jp/site/）を新しいURLに一括置換［W1］
@@ -258,4 +272,8 @@
 | W1 | WordPress公式「サイト URL の変更」：設定＞一般、本文中の古いURLの一括置換、GUIDは変更しない | https://ja.wordpress.org/support/article/changing-the-site-url/ |
 | W2 | WordPress公式「表示設定画面」：検索エンジンでの表示 | https://ja.wordpress.org/support/article/settings-reading-screen/ |
 | W3 | WordPress公式「Synced Patterns (Reusable blocks)」：パターンの作成、同期オンの場合は全使用箇所に反映 | https://wordpress.org/documentation/article/reusable-blocks/ |
+| D1 | さくらのサポート「.co.jpドメイン名登録申請をしたい」：手順、審査最大10営業日、1組織1ドメイン、印刷は完了後に | https://help.sakura.ad.jp/domain/2292/ |
+| D2 | さくらのサポート「属性型JPドメインの取得資格と必要書類を知りたい」 | https://help.sakura.ad.jp/domain/2297/ |
+| D3 | さくらのサポート「マルチドメインを設定したい」 | https://help.sakura.ad.jp/domain/2149/ |
+| D4 | さくらのサポート「無料SSL（Let’s Encrypt）を設定したい」：手順、発行まで数十分〜数時間、初期ドメインは対象外 | https://help.sakura.ad.jp/rs/2153/ |
 | G1 | Google検索セントラル「URL変更を伴うサイト移転」：301リダイレクト、アドレス変更ツールはドメイン移転時のみ | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=ja |
