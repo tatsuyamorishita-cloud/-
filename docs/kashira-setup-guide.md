@@ -191,6 +191,10 @@
 
 ### 手順6-3　実績を1件登録する（毎回・1件10分目安）
 
+> 2026-12-15 確認：KASHIRAの投稿編集画面は **クラシックエディター**（ツールバー付きの1枚の入力欄）。見出し＝ツールバーの「段落」→「見出し2」、写真＝［メディアを追加］、表＝ツールバーの表アイコン。不要な欄（カスタムCSS・スクリプト類、抜粋）は［表示オプション］で隠す。目次は「目次を表示しない」にチェック。アイキャッチの推奨サイズは横870×縦600px（編集画面の表示）。
+>
+> **SEO欄**（画面下部）：titleタグ＝「工事名｜用途の施工実績｜森下工務店」、meta description＝所在地・用途・構造・規模・竣工年と見どころを1〜2文で（Google「タイトルリンク」［G2］・「スニペット」［G3］）。
+
 1. ［投稿］→［新規追加］
 2. タイトル＝工事名（例：おやさい富士宮工場新築工事）
 3. アイキャッチ画像＝外観写真（横長）
@@ -335,4 +339,6 @@
 | D2 | さくらのサポート「属性型JPドメインの取得資格と必要書類を知りたい」 | https://help.sakura.ad.jp/domain/2297/ |
 | D3 | さくらのサポート「マルチドメインを設定したい」 | https://help.sakura.ad.jp/domain/2149/ |
 | D4 | さくらのサポート「無料SSL（Let’s Encrypt）を設定したい」：手順、発行まで数十分〜数時間、初期ドメインは対象外 | https://help.sakura.ad.jp/rs/2153/ |
+| G2 | Google検索セントラル「タイトルリンク」 | https://developers.google.com/search/docs/appearance/title-link?hl=ja |
+| G3 | Google検索セントラル「スニペット（meta description）」 | https://developers.google.com/search/docs/appearance/snippet?hl=ja |
 | G1 | Google検索セントラル「URL変更を伴うサイト移転」：301リダイレクト、アドレス変更ツールはドメイン移転時のみ | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=ja |
